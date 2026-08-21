@@ -18,8 +18,8 @@ module.exports.register = async (req, res) => {
 
   res.cookie("token", token, {
     httpOnly: true,
-    secure: false,
-    sameSite: "lax",
+   secure: true,
+sameSite: "none",
   });
 
   res.json({ success: true, message: "Registered successfully" });
@@ -39,8 +39,8 @@ module.exports.login = async (req, res) => {
 
   res.cookie("token", token, {
     httpOnly: true,
-    secure: false,
-    sameSite: "lax",
+    secure: true,
+sameSite: "none",
   });
 
   res.json({ success: true, message: "Registered successfully" });
@@ -49,8 +49,8 @@ module.exports.login = async (req, res) => {
 module.exports.logout = async (req, res) => {
   res.cookie("token", "", {
     httpOnly: true,
-    secure: false,
-    sameSite: "lax",
+    secure: true,
+sameSite: "none",
   });
 
   res.json({ success: true, message: "Logged out" });
@@ -71,8 +71,8 @@ module.exports.deleteAccount = async (req, res) => {
     // Logout
     res.clearCookie("token", {
       httpOnly: true,
-      secure: false,
-      sameSite: "lax",
+  secure: true,
+sameSite: "none",
     });
 
     res.json({
