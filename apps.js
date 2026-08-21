@@ -17,9 +17,14 @@ const server = http.createServer(app);
 
 //  MIDDLEWARES
 
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://peaceful-faloodeh-861c32.netlify.app",
+];
+
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: allowedOrigins,
     credentials: true,
   }),
 );
@@ -32,7 +37,7 @@ app.use(cookieParser());
 
 const io = new Server(server, {
   cors: {
-    origin: "http://localhost:5173",
+    origin: allowedOrigins,
     credentials: true,
   },
 });
