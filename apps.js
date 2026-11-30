@@ -20,8 +20,8 @@ const server = http.createServer(app);
 const allowedOrigins = [
   "http://localhost:5173",
   "https://peaceful-faloodeh-861c32.netlify.app",
-  "https://heyllo-livid.vercel.app/",
-  "https://mellow-entremet-ac8593.netlify.app/",
+  "https://heyllo-livid.vercel.app",
+  "https://mellow-entremet-ac8593.netlify.app",
 ];
 
 app.use(
